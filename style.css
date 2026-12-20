@@ -1,0 +1,400 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+
+    background:
+        radial-gradient(circle at 15% 20%, #fff0f5, transparent 30%),
+        radial-gradient(circle at 85% 80%, #ffe0eb, transparent 30%),
+        linear-gradient(135deg, #fff5f8, #fbdce8);
+
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    color: #8f536c;
+}
+
+/* Background decoration */
+
+body::before {
+    content: "♡";
+    position: fixed;
+    top: 8%;
+    left: 8%;
+    font-size: 80px;
+    color: rgba(232, 151, 182, 0.2);
+    pointer-events: none;
+}
+
+body::after {
+    content: "✿";
+    position: fixed;
+    bottom: 8%;
+    right: 8%;
+    font-size: 90px;
+    color: rgba(232, 151, 182, 0.2);
+    pointer-events: none;
+}
+
+/* =========================
+   BOOK CONTAINER
+========================= */
+
+.book-container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+}
+
+.book {
+    width: 100%;
+    height: 570px;
+    position: relative;
+    perspective: 1800px;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page {
+    position: absolute;
+    inset: 0;
+
+    background: #fffaf8;
+    border-radius: 8px 18px 18px 8px;
+
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+
+    transition: transform 1s ease;
+
+    box-shadow: 0 8px 25px rgba(150, 90, 115, 0.15);
+
+    overflow: hidden;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+.page-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    padding: 55px 38px;
+
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            rgba(225, 166, 187, 0.25) 32px
+        ),
+        #fffaf8;
+
+    border-left: 5px solid #f5c4d5;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow-y: auto;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 55px;
+    color: #b65e82;
+    margin: 15px 0;
+}
+
+h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 31px;
+    color: #b65e82;
+    margin: 12px 0 20px;
+}
+
+p {
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 15px;
+    color: #876276;
+}
+
+.small-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #d58ba8;
+    text-align: center;
+}
+
+.special-text {
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    text-align: center;
+    color: #b65e82;
+}
+
+/* =========================
+   STICKERS
+========================= */
+
+.sticker {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 27px;
+    transform: rotate(12deg);
+}
+
+/* =========================
+   COVER
+========================= */
+
+.cover {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(rgba(255, 239, 245, 0.75),
+                        rgba(255, 239, 245, 0.75)),
+        #fff4f7;
+
+    border: 8px double #efb6ca;
+    border-radius: 8px 18px 18px 8px;
+}
+
+.cover-decoration {
+    font-size: 60px;
+    color: #e99bb8;
+    margin: 15px;
+}
+
+.cover-bottom {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+    cursor: pointer;
+
+    background: #e9a5bf;
+    color: white;
+
+    padding: 11px 20px;
+    border-radius: 25px;
+
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background: #d77fa2;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =========================
+   BOOK NAVIGATION
+========================= */
+
+.book-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 25px;
+    padding: 0 5px;
+
+    position: relative;
+    z-index: 100;
+}
+
+#pageCounter {
+    font-size: 12px;
+    font-weight: 700;
+    color: #b77b91;
+}
+
+/* =========================
+   MUSIC PAGE
+========================= */
+
+.music-page {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 25px;
+}
+
+.music-page h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.music-cover {
+    width: 170px;
+    height: 170px;
+    flex-shrink: 0;
+
+    margin: 15px auto;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e7,
+        #f5a9c8,
+        #eab4d0
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 6px solid white;
+
+    box-shadow:
+        0 8px 20px rgba(180, 90, 130, 0.2);
+}
+
+.music-cover span {
+    font-size: 65px;
+}
+
+.song-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+    color: #9b526e;
+    margin: 5px 0;
+}
+
+.song-artist {
+    font-size: 12px;
+    color: #b77b91;
+    margin-bottom: 12px;
+}
+
+/* AUDIO PLAYER - IMPORTANT */
+
+.music-page audio {
+    display: block !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100%;
+    max-width: 300px;
+    height: 54px;
+
+    margin: 15px auto;
+
+    position: relative;
+    z-index: 50;
+
+    flex-shrink: 0;
+}
+
+.music-note {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: #b77b91;
+    margin-top: 10px;
+}
+
+/* =========================
+   ENDING PAGE
+========================= */
+
+.ending-page {
+    text-align: center;
+    align-items: center;
+}
+
+.ending-heart {
+    font-size: 75px;
+    color: #e99bb8;
+    margin: 25px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .book {
+        height: 560px;
+    }
+
+    .page-content {
+        padding: 45px 25px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 13px;
+    }
+
+    .music-cover {
+        width: 145px;
+        height: 145px;
+    }
+
+    .music-page audio {
+        width: 100%;
+    }
+
+    .book-controls button {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+}
